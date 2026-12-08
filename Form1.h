@@ -37,7 +37,12 @@ namespace tpcarrewineleve {
 			pcarre1->Setsy(20);
 			pcarre1->SetCote(50);
 
+			pcarre2 = gcnew CCarre();
+			pcarre2->SetColor(Color::Blue);
 
+			pcarre2->Setsx(10);
+			pcarre2->Setsy(200);
+			pcarre2->SetCote(25);
 
 			this->timer1->Enabled = true;
 			largeur = this->ClientRectangle.Width;
@@ -65,6 +70,10 @@ namespace tpcarrewineleve {
 		/// Le Carré numéro 1.
 		/// </summary>
 		CCarre ^pcarre1;
+		/// <summary>
+		/// Le Carré numéro 2.
+		/// </summary>
+		CCarre^ pcarre2;
 		/// <summary>
 		/// Largeur de la fenêtre
 		/// </summary>
@@ -108,10 +117,12 @@ namespace tpcarrewineleve {
 		/// </summary>
 	private: System::Void timer1_Tick(System::Object^  sender, System::EventArgs^  e) {
 				pcarre1->Dessiner(this);
+				pcarre2->Dessiner(this);
 				//	pcarre1->Effacer(this);
 				//	pcarre1->Deplacer(0, 2);
 				//	pcarre1->Dessiner(this);
 				pcarre1->Animer(this, largeur, hauteur);
+				pcarre2->Animer(this, largeur, hauteur);
 				largeur = this->ClientRectangle.Width;
 				hauteur = this->ClientRectangle.Height;
 			 }
