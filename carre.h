@@ -107,7 +107,6 @@ ref class CCarre
 				// Ajout des valeurs aux coordonnées de départ
 				sx += dx;
 				sy += dy;
-				sy += dy;
 			}
 
 			/// <summary>
@@ -134,10 +133,34 @@ ref class CCarre
 			/// Anime le carré
 			/// </summary>
 			/// <param name="form>pointeur sur la fenêtre dans laquelle on dessine.</param>
-			void Animer(System::Windows::Forms::Form ^form)
+			void Animer(System::Windows::Forms::Form ^form, int largeur, int hauteur)
 			{
 				CCarre::Effacer(form);
 				CCarre::Deplacer(dx, dy);
+				// Rebond sur le bord gauche
+				if (sx <= 0)
+				{
+					sx = 0;
+					dx = -dx;
+				}
+				// Rebond sur le bord droit
+				if (sx + cote >= largeur)
+				{
+					sx = largeur - cote;
+					dx = -dx;
+				}
+				// Rebond sur le haut
+				if (sy <= 0)
+				{
+					sy = 0;
+					dy = -dy;
+				}
+				// Rebond sur le bas
+				if (sy +cote >= hauteur)
+				{
+					sy = hauteur - cote;
+					dy = -dy;
+				}
 				CCarre::Dessiner(form);
 			}
 	};
