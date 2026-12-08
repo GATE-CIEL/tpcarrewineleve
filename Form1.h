@@ -33,8 +33,9 @@ namespace tpcarrewineleve {
 			pcarre1 = gcnew CCarre();
 			pcarre1->SetColor(Color::Red);
 			
-			
-			// A COMPLETER /////////////////////////////////////////////////////////////////////////////////
+			pcarre1->Setsx(100);
+			pcarre1->Setsy(200);
+			pcarre1->SetCote(1000);
 
 
 
