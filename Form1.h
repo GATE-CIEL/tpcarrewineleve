@@ -35,7 +35,7 @@ namespace tpcarrewineleve {
 			
 			pcarre1->Setsx(10);
 			pcarre1->Setsy(20);
-			pcarre1->SetCote(100);
+			pcarre1->SetCote(10);
 
 
 
@@ -110,10 +110,10 @@ namespace tpcarrewineleve {
 	private: System::Void timer1_Tick(System::Object^  sender, System::EventArgs^  e) {
 				// A COMPLETER ////////////////////////////////////////////////////////////////////////
 				pcarre1->Dessiner(this);
-				pcarre1->Effacer(this);
-				pcarre1->Deplacer(0, 2);
-				pcarre1->Dessiner(this);
-			 
+				//	pcarre1->Effacer(this);
+				//	pcarre1->Deplacer(0, 2);
+				//	pcarre1->Dessiner(this);
+				pcarre1->Animer(this);
 			 }
 	};
 }
