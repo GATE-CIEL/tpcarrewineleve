@@ -103,6 +103,7 @@ ref class CCarre
 				// Ajout des valeurs aux coordonnées de départ
 				sx += dx;
 				sy += dy;
+				sy += dy;
 			}
 
 			/// <summary>
